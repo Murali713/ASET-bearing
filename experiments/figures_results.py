@@ -351,7 +351,7 @@ def ablation():
 
 def traces():
     fig, axes = plt.subplots(
-        3, 2, figsize=(7.2, 3.9), sharex="col", gridspec_kw=dict(height_ratios=(0.6, 1.25, 0.8), hspace=0.16, wspace=0.2)
+        3, 2, figsize=(7.2, 3.1), sharex="col", gridspec_kw=dict(height_ratios=(0.6, 1.25, 0.8), hspace=0.16, wspace=0.2)
     )
     z = np.arange(60)
     for j, b in enumerate(("B08", "B10")):
