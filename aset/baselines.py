@@ -8,9 +8,11 @@ from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel, DotProduct, WhiteKernel
 from sklearn.neural_network import MLPRegressor
 
-from .method import fit_healthy_law
+from .method import fit_healthy_law, online_weights
 
 HEALTHY, RIDGE = 60, 0.05
+FORGETTING_BANK = (0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99, 0.995, 1.0)
+WEIGHTING = [(d, r) for d in (0.9, 0.95, 0.98, 1.0) for r in (0.5, 1.0, 2.0, 4.0)]  # discount and rate of the weights
 BASE_WINDOW = 5  # window of the fixed correction that serves as the starting point of the learned models
 
 
@@ -123,3 +125,21 @@ def recursive_least_squares(x, y, horizon, forgetting):
     k = np.arange(HEALTHY - 1 + horizon, len(x))
     out[k] = np.einsum("ka,kac->kc", h[k], theta[k - horizon])
     return out
+
+
+def combine(single, y, horizon, discount, rate):
+    """Online weighting of several forecasts (K, sensors, J) with the weights of the proposed method, Eqs. (18)-(20)."""
+    n, sensors, members = single.shape
+    out, loss, history = np.full((n, sensors), np.nan), np.zeros((sensors, members)), {}
+    for k in range(HEALTHY - 1 + horizon, n):
+        past = history.get(k - horizon)
+        w = np.full((sensors, members), 1.0 / members) if past is None else online_weights(past, rate)
+        out[k] = (w * single[k]).sum(axis=1)
+        loss = discount * loss + np.abs(single[k] - y[k][:, None])
+        history[k] = loss.copy()
+    return out
+
+
+def least_squares_bank(x, y, horizon):
+    """Recursive least squares with every forgetting factor of FORGETTING_BANK, shape (K, sensors, J)."""
+    return np.stack([recursive_least_squares(x, y, horizon, f) for f in FORGETTING_BANK], axis=-1)

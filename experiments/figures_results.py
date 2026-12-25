@@ -17,6 +17,7 @@ SHORT = dict(
         METHODS,
         (
             "Proposed",
+            "LS bank",
             "Boosting",
             "RLS",
             "Regression",
@@ -36,6 +37,7 @@ COLORS = dict(
         METHODS,
         (
             COLOR["red"],
+            "#5F6B7A",
             COLOR["green"],
             "#3A86C8",
             COLOR["gold"],
@@ -69,7 +71,7 @@ def spectrum_maps():
     k = np.arange(n - 145, n - 45)
     reference = measured[60:200].mean(axis=0)
     error = {m: DB * np.abs(maps[m][k] - measured[k]) for m in maps.files if m != "Measured"}
-    order = ["Measured", "Proposed"] + sorted((m for m in error if m != "Proposed"), key=lambda m: error[m].mean())
+    order = ["Measured", "Proposed"] + sorted((m for m in error if m not in ("Proposed", "Quadratic law")), key=lambda m: error[m].mean())
     # marked interval: most of the other methods exceed 6 dB in more than 35 % of the bands
     exceeded = np.mean([error[m] > 6 for m in order[2:]], axis=0) > 0.5
     marked = np.where(exceeded.mean(axis=1) > 0.35)[0]
@@ -212,7 +214,7 @@ def comparison():
         yticks=range(len(ranks)),
         yticklabels=[SHORT[m] for m in ranks.index],
         xlabel="Average rank",
-        xlim=(-1.2, 13.4),
+        xlim=(-1.4, 14.6),
         xticks=(1, 4, 8, 12),
     )
     ax.invert_yaxis()
@@ -223,8 +225,8 @@ def comparison():
 
 
 def limits():
-    fig = plt.figure(figsize=(7.2, 4.4))
-    grid = fig.add_gridspec(2, 2, height_ratios=(1, 1.45), hspace=0.48, wspace=0.46)
+    fig = plt.figure(figsize=(7.2, 4.9))
+    grid = fig.add_gridspec(2, 2, height_ratios=(1, 1.75), hspace=0.48, wspace=0.46)
     ax, level = fig.add_subplot(grid[0, :]), y["B08"].max(axis=1)
     k = np.arange(len(level) - 90, len(level))
     for m, color, width in (("Fixed correction", BLUE, 1.5), ("Proposed", RED, 1.8)):

@@ -127,6 +127,22 @@ horizon,method,bearing,setting
 1,Recursive least squares,B14,0.8
 1,Recursive least squares,B15,0.8
 1,Recursive least squares,B17,0.8
+1,Least-squares bank,B02,"(0.9, 1.0)"
+1,Least-squares bank,B03,"(0.9, 1.0)"
+1,Least-squares bank,B04,"(0.9, 2.0)"
+1,Least-squares bank,B06,"(0.9, 2.0)"
+1,Least-squares bank,B07,"(0.9, 2.0)"
+1,Least-squares bank,B08,"(0.9, 1.0)"
+1,Least-squares bank,B09,"(0.9, 1.0)"
+1,Least-squares bank,B10,"(0.9, 2.0)"
+1,Least-squares bank,B11,"(0.9, 1.0)"
+1,Least-squares bank,B13,"(0.9, 1.0)"
+1,Least-squares bank,B01,"(0.9, 1.0)"
+1,Least-squares bank,B05,"(0.9, 1.0)"
+1,Least-squares bank,B12,"(0.9, 1.0)"
+1,Least-squares bank,B14,"(0.9, 1.0)"
+1,Least-squares bank,B15,"(0.9, 1.0)"
+1,Least-squares bank,B17,"(0.9, 1.0)"
 20,No correction,B02,10
 20,No correction,B03,10
 20,No correction,B04,5
@@ -255,6 +271,22 @@ horizon,method,bearing,setting
 20,Recursive least squares,B14,0.8
 20,Recursive least squares,B15,0.8
 20,Recursive least squares,B17,0.8
+20,Least-squares bank,B02,"(0.9, 1.0)"
+20,Least-squares bank,B03,"(0.9, 0.5)"
+20,Least-squares bank,B04,"(0.9, 0.5)"
+20,Least-squares bank,B06,"(0.9, 0.5)"
+20,Least-squares bank,B07,"(0.9, 0.5)"
+20,Least-squares bank,B08,"(0.9, 1.0)"
+20,Least-squares bank,B09,"(0.9, 0.5)"
+20,Least-squares bank,B10,"(0.9, 1.0)"
+20,Least-squares bank,B11,"(0.9, 1.0)"
+20,Least-squares bank,B13,"(0.9, 0.5)"
+20,Least-squares bank,B01,"(0.9, 0.5)"
+20,Least-squares bank,B05,"(0.9, 0.5)"
+20,Least-squares bank,B12,"(0.9, 0.5)"
+20,Least-squares bank,B14,"(0.9, 0.5)"
+20,Least-squares bank,B15,"(0.9, 0.5)"
+20,Least-squares bank,B17,"(0.9, 0.5)"
 100,No correction,B02,10
 100,No correction,B03,5
 100,No correction,B04,5
@@ -383,3 +415,19 @@ horizon,method,bearing,setting
 100,Recursive least squares,B14,0.75
 100,Recursive least squares,B15,0.75
 100,Recursive least squares,B17,0.75
+100,Least-squares bank,B02,"(0.9, 0.5)"
+100,Least-squares bank,B03,"(1.0, 0.5)"
+100,Least-squares bank,B04,"(1.0, 0.5)"
+100,Least-squares bank,B06,"(1.0, 0.5)"
+100,Least-squares bank,B07,"(1.0, 0.5)"
+100,Least-squares bank,B08,"(1.0, 0.5)"
+100,Least-squares bank,B09,"(1.0, 0.5)"
+100,Least-squares bank,B10,"(1.0, 0.5)"
+100,Least-squares bank,B11,"(1.0, 0.5)"
+100,Least-squares bank,B13,"(1.0, 0.5)"
+100,Least-squares bank,B01,"(1.0, 0.5)"
+100,Least-squares bank,B05,"(1.0, 0.5)"
+100,Least-squares bank,B12,"(1.0, 0.5)"
+100,Least-squares bank,B14,"(1.0, 0.5)"
+100,Least-squares bank,B15,"(1.0, 0.5)"
+100,Least-squares bank,B17,"(1.0, 0.5)"

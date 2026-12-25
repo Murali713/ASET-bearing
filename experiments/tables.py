@@ -11,7 +11,7 @@ from aset.evaluation import holm
 OUT = RESULTS / "tables"
 OUT.mkdir(exist_ok=True)
 PROPOSED = r"\textbf{ASET (Proposed)}"
-SHORT = ["Boost.", "RLS", "Regr.", "GRU", "Transf.", "Band", "GP", "Quad.", "Fixed", "Neural", "None"]
+SHORT = ["LS bank", "Boost.", "RLS", "Regr.", "GRU", "Transf.", "Band", "GP", "Quad.", "Fixed", "Neural", "None"]
 COMPARED = METHODS[1:]
 
 
@@ -63,9 +63,9 @@ def write(name, caption, columns, head, rows, star=True, size="footnotesize", ta
 
 
 def per_bearing(mae):
-    rows = [r"\multicolumn{13}{@{}l}{\textit{Bearings used for the selection of settings}}\\"]
+    rows = [r"\multicolumn{14}{@{}l}{\textit{Bearings used for the selection of settings}}\\"]
     rows += [f"{b} & " + " & ".join(bold(mae.loc[b].tolist(), f3)) for b in SELECTION]
-    rows += [r"\multicolumn{13}{@{}l}{\textit{Bearings not used for the selection of settings}}\\"]
+    rows += [r"\multicolumn{14}{@{}l}{\textit{Bearings not used for the selection of settings}}\\"]
     rows += [f"{b} & " + " & ".join(bold(mae.loc[b].tolist(), f3)) for b in HELD_OUT]
     lowest = mae.idxmin(axis=1)
     rows += [
@@ -82,10 +82,10 @@ def per_bearing(mae):
         "perbearing",
         r"Next-recording error (mean absolute error of $\ln A$, last 20\% of life) for every Paderborn bearing and method. "
         r"Bold: lowest value of the row.",
-        "@{}l" + "c" * 12 + "@{}",
+        "@{}l" + "c" * 13 + "@{}",
         "Bearing & " + " & ".join([r"\textbf{Proposed}"] + SHORT),
         rows,
-        tabcolsep="4.2pt",
+        tabcolsep="3.5pt",
     )
 
 
@@ -146,25 +146,26 @@ def horizons():
 def limits():
     e = pd.read_csv(RESULTS / "limits.csv")
     by_limit = 100 * e.groupby(["method", "limit"]).brier.mean().unstack().loc[METHODS]
-    mean = 100 * e.groupby(["bearing", "method"])[["brier", "missed", "false"]].mean().unstack()
+    mean = 100 * e.groupby(["bearing", "method"])[["brier", "missed", "false", "detection"]].mean().unstack()
     p = tests(mean["brier"], COMPARED)
     columns = [bold(by_limit[g].tolist(), f2) for g in by_limit]
-    brier, missed, false = (
-        bold([mean[c][m].mean() for m in METHODS], f) for c, f in (("brier", f2), ("missed", f1), ("false", f1))
+    brier, missed, false, detection = (
+        bold([mean[c][m].mean() for m in METHODS], f, c != "detection")
+        for c, f in (("brier", f2), ("missed", f1), ("false", f1), ("detection", f1))
     )
     rows = [
         f"{label(m)} & "
         + " & ".join(c[i] for c in columns)
-        + f" & {brier[i]} & {p_text(p[m]) if i else '--'} & {missed[i]} & {false[i]}"
+        + f" & {brier[i]} & {p_text(p[m]) if i else '--'} & {missed[i]} & {false[i]} & {detection[i]}"
         for i, m in enumerate(METHODS)
     ]
     write(
         "limit",
         r"Limit forecast in the second half of life: Brier score ($\times100$) by limit $g$, mean over 15 bearings, missed exceedances "
-        r"and false alarms at an alarm probability of 0.5. $p$: Holm-corrected Wilcoxon test on the mean Brier score.",
-        "@{}lccccccccc@{}",
-        r" & \multicolumn{6}{c}{Brier score ($\times$100)} & & \multicolumn{2}{c}{Alarm at 0.5}\\\cmidrule(lr){2-7}\cmidrule(l){9-10}"
-        "\n" + r"Method & 2 g & 3 g & 4 g & 5 g & 6 g & Mean & $p$ & Missed (\%) & False (\%)",
+        r"and false alarms at an alarm probability of 0.5, and detected exceedances at a false-alarm rate of 5\%. $p$: Holm-corrected Wilcoxon test on the mean Brier score.",
+        "@{}lcccccccccc@{}",
+        r" & \multicolumn{6}{c}{Brier score ($\times$100)} & & \multicolumn{2}{c}{Alarm at 0.5} & Detected\\\cmidrule(lr){2-7}\cmidrule(lr){9-10}"
+        "\n" + r"Method & 2 g & 3 g & 4 g & 5 g & 6 g & Mean & $p$ & Missed (\%) & False (\%) & at 5\% (\%)",
         rows,
     )
 
@@ -186,6 +187,25 @@ def spectra():
         r"Error of the forecast spectrum (dB) at the next recording in the last 20\% of life, 32 bands of 1~kHz, two sensors, 16 bearings.",
         "@{}lccccccc@{}",
         "Method & 0--2 kHz & 2--8 kHz & 8--16 kHz & 16--32 kHz & 0--32 kHz & Wins & $p$",
+        rows,
+    )
+
+
+def indicator():
+    e = pd.read_csv(RESULTS / "indicator.csv")
+    order = ["Proposed"] + e.groupby("method").scatter.mean().drop("Proposed").sort_values().index.tolist()
+    mean = e.groupby("method")[["scatter", "slope", "trend", "alarm"]].mean()
+    p = tests(e.pivot(index="bearing", columns="method", values="scatter"), order[1:])
+    low = [bold(mean[c][order].tolist(), f3 if c == "scatter" else f2) for c in ("scatter", "slope")]
+    trend, alarm = bold(mean.trend[order].tolist(), f3, False), bold(mean.alarm[order].tolist(), f1)
+    rows = [f"{label(m)} & {low[0][i]} & {p_text(p[m]) if i else '--'} & {low[1][i]} & {trend[i]} & {alarm[i]}" for i, m in enumerate(order)]
+    write(
+        "indicator",
+        r"Health indicator at the reference condition, mean over 16 bearings. Scatter: standard deviation around the running median "
+        r"in the last 20\% of life (ln units); slope: mean absolute slope on the logarithmic speed; trend: Spearman correlation with "
+        r"time; alarm: time of the first alarm in percent of life. $p$: Holm-corrected Wilcoxon test on the scatter.",
+        "@{}lccccc@{}",
+        r"Indicator & Scatter & $p$ & Slope & Trend & Alarm (\%)",
         rows,
     )
 
@@ -335,6 +355,7 @@ if __name__ == "__main__":
     horizons()
     limits()
     spectra()
+    indicator()
     bands()
     unsw()
     sweeps(ablation(), mae["Fixed correction"].mean())

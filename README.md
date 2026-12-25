@@ -6,7 +6,8 @@ tracking under varying speed and load*.
 The vibration level of a bearing rises with speed. The slope of this relation on logarithmic scales, the speed exponent,
 changes when the bearing is damaged. ASET tracks the level, the speed exponent and the load exponents with a bank of Kalman
 filters that are weighted online by their past forecast errors. It forecasts the vibration level, the spectrum and the
-probability of exceeding a vibration limit at the next speed and load. No training bearings are required.
+probability of exceeding a vibration limit at a planned speed and load. The method is initialized with healthy recordings of
+the monitored bearing.
 
 ## Installation
 
@@ -43,12 +44,13 @@ python check_results.py    # comparison of results/ with the values of the paper
 |---|---|
 | `exponents.py`, `decomposition.py` | exponents of the healthy and damaged stage, band-wise exponents and their contributions |
 | `unsw.py` | exponents and forecasts of the UNSW tests |
-| `forecast.py` | forecasts of the proposed method and nine compared methods, 1, 20 and 100 recordings ahead |
+| `forecast.py` | forecasts of the proposed method and ten compared methods, 1, 20 and 100 recordings ahead |
 | `networks.py` | forecasts of the GRU and the transformer, three seeds |
 | `ablation.py`, `robustness.py` | ablation, sensitivity and robustness |
 | `theory.py` | verification of Eqs. (5) and (6), of Proposition 2 and of Theorem 1 |
 | `metrics.py` | accuracy metrics, limit forecasts, ranks and tests |
 | `spectrum.py` | forecast of the spectrum |
+| `indicator.py` | health indicator at the reference condition |
 | `run_time.py` | computing time |
 | `tables.py` | LaTeX tables in `results/tables/` |
 | `figures_exponents.py`, `figures_results.py`, `figures_signals.py` | figures in `figures/` |

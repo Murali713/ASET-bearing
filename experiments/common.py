@@ -19,6 +19,7 @@ FIGURES.mkdir(exist_ok=True)
 
 METHODS = [
     "Proposed",
+    "Least-squares bank",
     "Gradient boosting",
     "Recursive least squares",
     "Moving regression",

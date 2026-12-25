@@ -61,6 +61,8 @@ for h in HORIZONS:
         "Recursive least squares",
         {f: each(lambda b: bl.recursive_least_squares(x[b], y[b], h, f)) for f in (0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95)},
     )
+    members = each(lambda b: bl.least_squares_bank(x[b], y[b], h))
+    tuned(h, "Least-squares bank", {s: each(lambda b: bl.combine(members[b], y[b], h, *s)) for s in bl.WEIGHTING})
     base = each(lambda b: bl.fixed_correction(x[b], y[b], h))
     features = each(lambda b: learned.boosting_features(x[b], y[b], power[b], data[b].temperature, base[b], h))
     held_out_model = learned.train_boosting(features, SELECTION, y, h)

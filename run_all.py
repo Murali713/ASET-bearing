@@ -22,6 +22,7 @@ steps = [
     "theory",
     "metrics",
     "spectrum",
+    "indicator",
     "run_time",
 ]
 steps += ["tables", "figures_exponents", "figures_results"]

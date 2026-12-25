@@ -1,4 +1,4 @@
-"""Ablation of the components and sensitivity to the design settings (Sections 6.9, 6.10)."""
+"""Ablation of the components and sensitivity to the design settings (Sections 6.10, 6.11)."""
 
 from itertools import product
 

@@ -143,6 +143,22 @@ horizon,method,bearing,mae
 1,Recursive least squares,B14,0.06226836529318247
 1,Recursive least squares,B15,0.05465801761347511
 1,Recursive least squares,B17,0.11212427601952686
+1,Least-squares bank,B02,0.08118716177714597
+1,Least-squares bank,B03,0.11383600930564236
+1,Least-squares bank,B04,0.07072843357036111
+1,Least-squares bank,B06,0.1551145763901688
+1,Least-squares bank,B07,0.062081872044222004
+1,Least-squares bank,B08,0.08522525794934156
+1,Least-squares bank,B09,0.038288799637938256
+1,Least-squares bank,B10,0.09491216658810778
+1,Least-squares bank,B11,0.07434376582764131
+1,Least-squares bank,B13,0.07958904245456884
+1,Least-squares bank,B01,0.1262114658910274
+1,Least-squares bank,B05,0.14613845800169709
+1,Least-squares bank,B12,0.12769519359359982
+1,Least-squares bank,B14,0.052475441206836546
+1,Least-squares bank,B15,0.039800012061909786
+1,Least-squares bank,B17,0.08354205497972603
 1,Gradient boosting,B02,0.08136320452008304
 1,Gradient boosting,B03,0.09504258263219448
 1,Gradient boosting,B04,0.06999067393635404
@@ -303,6 +319,22 @@ horizon,method,bearing,mae
 20,Recursive least squares,B14,0.17861496620963419
 20,Recursive least squares,B15,0.14927937485379061
 20,Recursive least squares,B17,0.28557720700122124
+20,Least-squares bank,B02,0.15506196173476067
+20,Least-squares bank,B03,0.43191381786313415
+20,Least-squares bank,B04,0.09483111767895092
+20,Least-squares bank,B06,0.20071950948421408
+20,Least-squares bank,B07,0.08414172201985523
+20,Least-squares bank,B08,0.19014759000466863
+20,Least-squares bank,B09,0.050059158957672795
+20,Least-squares bank,B10,0.2519103404352311
+20,Least-squares bank,B11,0.12906545823579804
+20,Least-squares bank,B13,0.19596637231953684
+20,Least-squares bank,B01,0.2972532042505609
+20,Least-squares bank,B05,0.3899267108799516
+20,Least-squares bank,B12,0.13616373513084976
+20,Least-squares bank,B14,0.1875556192678081
+20,Least-squares bank,B15,0.15582728358345274
+20,Least-squares bank,B17,0.2533668560026705
 20,Gradient boosting,B02,0.12724362509568155
 20,Gradient boosting,B03,0.33184690017631063
 20,Gradient boosting,B04,0.09199030631809288
@@ -463,6 +495,22 @@ horizon,method,bearing,mae
 100,Recursive least squares,B14,0.31777581587239884
 100,Recursive least squares,B15,0.3890209077912095
 100,Recursive least squares,B17,0.38817064591671535
+100,Least-squares bank,B02,0.77193698976546
+100,Least-squares bank,B03,0.7977739878045227
+100,Least-squares bank,B04,0.1874964819935285
+100,Least-squares bank,B06,0.28756661407259093
+100,Least-squares bank,B07,0.0922599862549212
+100,Least-squares bank,B08,0.5417882503732506
+100,Least-squares bank,B09,0.10392064669110992
+100,Least-squares bank,B10,0.7331492633581204
+100,Least-squares bank,B11,0.3019651894838753
+100,Least-squares bank,B13,0.5954978652685978
+100,Least-squares bank,B01,0.7329351438405869
+100,Least-squares bank,B05,0.42186195661326054
+100,Least-squares bank,B12,0.20961671985378658
+100,Least-squares bank,B14,0.3163177981252212
+100,Least-squares bank,B15,0.38837606640693284
+100,Least-squares bank,B17,0.41471762138942786
 100,Gradient boosting,B02,0.6348732060698095
 100,Gradient boosting,B03,0.7506558792203399
 100,Gradient boosting,B04,0.17668584994868883

@@ -1,4 +1,4 @@
-"""UNSW tests: exponent in every stage, test of the change, and next-recording forecasts with unchanged settings (Sections 6.4, 6.11).
+"""UNSW tests: exponent in every stage, test of the change, and next-recording forecasts with unchanged settings (Sections 6.4, 6.12).
 
 Uses data/unsw_levels.csv. With --raw the levels are computed again from the raw files in data/unsw and compared with this file.
 """
@@ -43,6 +43,7 @@ for test, g in table.groupby("test"):
                 candidates.append(dict(test=test, direction=direction, method=m, setting=v, mae=np.nanmean(np.abs(p - y))))
 exponents, errors, candidates = pd.DataFrame(exponents), pd.DataFrame(errors), pd.DataFrame(candidates)
 # Compared methods: the setting with the lowest mean error on the UNSW tests themselves. This choice favors the compared methods.
+candidates["setting"] = candidates.setting.astype(str)
 best = candidates.groupby(["method", "setting"]).mae.mean().unstack().idxmin(axis=1)
 print("settings of the compared methods:", best.to_dict())
 errors = pd.concat([errors, candidates[candidates.setting == candidates.method.map(best)].drop(columns="setting")])

@@ -105,10 +105,17 @@ for b in BEARINGS:
     k = np.arange(s.healthy, len(y))
     e, f = np.abs(combined[k] - y[k]), np.abs(single[k] - y[k][:, :, None])
     loss, losses, ratio = np.zeros(2), np.zeros(f.shape[1:]), []
+    scale, excess, bound = np.full(2, 1e-3), np.zeros(2), []
     for u, v in zip(e, f):
+        c = s.rate / (s.discount * scale)  # c_k of Theorem 1
         loss, losses = s.discount * loss + u, s.discount * losses + v
+        excess = s.discount * excess + c * np.ptp(v, axis=1) ** 2 / 8
+        scale = np.maximum(losses.min(axis=1) / 20, 1e-3)
         ratio.append(loss / losses.min(axis=1))
-    ratios.append(dict(bearing=b, discounted=np.median(ratio), total=(e.mean(axis=0) / f.mean(axis=0).min(axis=1)).mean()))
+        bound.append((losses.min(axis=1) + scale * np.log(f.shape[2]) / s.rate + excess) / loss)
+    bound = np.array(bound)[100:]  # the first recordings are excluded: the weight of the initial scale has decayed
+    assert bound.min() >= 1, "Theorem 1"
+    ratios.append(dict(bearing=b, discounted=np.median(ratio), bound=np.median(bound), total=(e.mean(axis=0) / f.mean(axis=0).min(axis=1)).mean()))
 ratios = pd.DataFrame(ratios)
 ratios.to_csv(RESULTS / "loss_ratio.csv", index=False)
-print("loss relative to the best filter, median over the bearings:", ratios[["discounted", "total"]].median().round(3).to_dict())
+print("loss relative to the best filter, median over the bearings:", ratios[["discounted", "total", "bound"]].median().round(3).to_dict())

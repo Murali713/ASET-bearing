@@ -1,4 +1,4 @@
-"""Effect of input noise, level noise and thinning on the proposed method and the fixed correction (Section 6.10)."""
+"""Effect of input noise, level noise and thinning on the proposed method and the fixed correction (Section 6.11)."""
 
 import numpy as np
 import pandas as pd

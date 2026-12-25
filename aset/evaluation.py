@@ -36,6 +36,17 @@ def accuracy(p, y):
     )
 
 
+def detection_rate(score, event, false_alarms=0.05):
+    """Share of the events with an alarm at a given false-alarm rate, by linear interpolation of the ROC curve."""
+    thresholds = np.r_[np.inf, np.sort(np.unique(score))[::-1]]
+    rate = [((score[~event] >= t).mean(), (score[event] >= t).mean()) for t in thresholds]
+    x, y = np.array(rate).T
+    i = np.searchsorted(x, false_alarms, side="right")  # first point beyond the false-alarm rate
+    if i == len(x):
+        return y[-1]
+    return y[i - 1] + (y[i] - y[i - 1]) * (false_alarms - x[i - 1]) / (x[i] - x[i - 1])
+
+
 def limit_scores(p, y, memory=100):
     """Brier score, missed exceedances and false alarms for every limit exceeded in 2-98% of the second half of life."""
     level, forecast = y.max(axis=1), p.max(axis=1)
@@ -52,6 +63,7 @@ def limit_scores(p, y, memory=100):
                 brier=((prob - exceeded) ** 2).mean(),
                 missed=(prob[exceeded] <= 0.5).mean(),
                 false=(prob[~exceeded] > 0.5).mean(),
+                detection=detection_rate(prob, exceeded),
             )
         )
     return rows

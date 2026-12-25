@@ -38,6 +38,8 @@ tuned = {
         (b, f): bl.recursive_least_squares(x[b], y[b], 1, f) for b in BEARINGS for f in (0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95)
     },
 }
+members = {b: bl.least_squares_bank(x[b], y[b], 1) for b in BEARINGS}
+tuned["Least-squares bank"] = {(b, s): bl.combine(members[b], y[b], 1, *s) for b in BEARINGS for s in bl.WEIGHTING}
 print("candidates of the compared methods done", flush=True)
 rows, maps = [], {}
 for b in BEARINGS:

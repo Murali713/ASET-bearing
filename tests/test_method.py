@@ -7,8 +7,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from aset.baselines import fixed_correction, moving_regression, recursive_least_squares
-from aset.evaluation import holm
+from aset.baselines import combine, fixed_correction, least_squares_bank, moving_regression, recursive_least_squares
+from aset.evaluation import detection_rate, holm
 from aset.method import ASET, limit_probability
 
 
@@ -47,6 +47,7 @@ def test_no_method_uses_future_recordings():
         "fixed": lambda v, h: fixed_correction(x, v, h),
         "regression": lambda v, h: moving_regression(x, v, h, 20),
         "rls": lambda v, h: recursive_least_squares(x, v, h, 0.95),
+        "bank": lambda v, h: combine(least_squares_bank(x, v, h), v, h, 0.95, 2.0),
     }
     for name, forecast in methods.items():
         for h in (1, 20):
@@ -66,3 +67,26 @@ def test_limit_probability_uses_past_errors_only():
 
 def test_holm():
     assert np.allclose(holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+
+def test_loss_bound():
+    """Theorem 1: the discounted loss of the combined forecast stays below the bound at every recording."""
+    x, y, _ = simulate()
+    model = ASET().fit(x, y)
+    combined, single, s = model.forecast(1), model.filter_forecasts(1), model.s
+    loss, losses, scale, excess = np.zeros(2), np.zeros((2, 35)), np.full(2, 1e-3), np.zeros(2)
+    for k in range(s.healthy, len(y)):
+        error = np.abs(single[k] - y[k][:, None])
+        c = s.rate / (s.discount * scale)
+        loss = s.discount * loss + np.abs(combined[k] - y[k])
+        losses = s.discount * losses + error
+        excess = s.discount * excess + c * np.ptp(error, axis=1) ** 2 / 8
+        scale = np.maximum(losses.min(axis=1) / 20, 1e-3)
+        if k >= s.healthy + 5:
+            assert (loss <= losses.min(axis=1) + scale * np.log(35) / s.rate + excess).all()
+
+
+def test_detection_rate():
+    event = np.repeat([False, True], 100)
+    assert np.isclose(detection_rate(np.r_[np.zeros(100), np.ones(100)], event), 1.0)
+    assert np.isclose(detection_rate(np.full(200, 0.5), event), 0.05)

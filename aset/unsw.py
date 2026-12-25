@@ -7,6 +7,7 @@ import pandas as pd
 from scipy.io import loadmat
 from scipy.signal import butter, hilbert, sosfiltfilt, welch
 
+from .baselines import WEIGHTING
 from .data import ROOT
 from .method import DEFAULT_BANK, Settings, initial_weights, online_weights
 
@@ -67,11 +68,20 @@ CANDIDATES = {
     "No correction": (1, 2, 3, 4, 6, 8),
     "Moving regression": (3, 4, 5, 6, 8, 12),
     "Recursive least squares": (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+    "Least-squares bank": WEIGHTING,
 }
 
 
 def compared_forecast(method, setting, x, y, healthy=4):
     """Next-recording forecast of a compared method. x: ln(n/12 Hz), y: ln(RMS); healthy law from the first stage."""
+    if method == "Least-squares bank":
+        factors = CANDIDATES["Recursive least squares"]
+        members = np.array([compared_forecast("Recursive least squares", f, x, y, healthy) for f in factors]).T
+        out, loss = np.full(len(y), np.nan), np.zeros(len(factors))
+        for k in range(healthy, len(y)):
+            out[k] = online_weights(loss[None], setting[1])[0] @ members[k]
+            loss = setting[0] * loss + np.abs(members[k] - y[k])
+        return out
     q0, b0 = np.polyfit(x[:healthy], y[:healthy], 1)
     law = b0 + q0 * x
     out = np.full(len(y), np.nan)
