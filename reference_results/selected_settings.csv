@@ -1,0 +1,385 @@
+horizon,method,bearing,setting
+1,No correction,B02,10
+1,No correction,B03,10
+1,No correction,B04,10
+1,No correction,B06,10
+1,No correction,B07,10
+1,No correction,B08,10
+1,No correction,B09,10
+1,No correction,B10,10
+1,No correction,B11,10
+1,No correction,B13,10
+1,No correction,B01,10
+1,No correction,B05,10
+1,No correction,B12,10
+1,No correction,B14,10
+1,No correction,B15,10
+1,No correction,B17,10
+1,Fixed correction,B02,5
+1,Fixed correction,B03,10
+1,Fixed correction,B04,5
+1,Fixed correction,B06,5
+1,Fixed correction,B07,5
+1,Fixed correction,B08,5
+1,Fixed correction,B09,5
+1,Fixed correction,B10,5
+1,Fixed correction,B11,5
+1,Fixed correction,B13,5
+1,Fixed correction,B01,5
+1,Fixed correction,B05,5
+1,Fixed correction,B12,5
+1,Fixed correction,B14,5
+1,Fixed correction,B15,5
+1,Fixed correction,B17,5
+1,Quadratic law,B02,5
+1,Quadratic law,B03,10
+1,Quadratic law,B04,5
+1,Quadratic law,B06,5
+1,Quadratic law,B07,5
+1,Quadratic law,B08,5
+1,Quadratic law,B09,5
+1,Quadratic law,B10,5
+1,Quadratic law,B11,5
+1,Quadratic law,B13,5
+1,Quadratic law,B01,5
+1,Quadratic law,B05,5
+1,Quadratic law,B12,5
+1,Quadratic law,B14,5
+1,Quadratic law,B15,5
+1,Quadratic law,B17,5
+1,Gaussian process,B02,5
+1,Gaussian process,B03,10
+1,Gaussian process,B04,5
+1,Gaussian process,B06,5
+1,Gaussian process,B07,5
+1,Gaussian process,B08,5
+1,Gaussian process,B09,5
+1,Gaussian process,B10,5
+1,Gaussian process,B11,5
+1,Gaussian process,B13,5
+1,Gaussian process,B01,5
+1,Gaussian process,B05,5
+1,Gaussian process,B12,5
+1,Gaussian process,B14,5
+1,Gaussian process,B15,5
+1,Gaussian process,B17,5
+1,Neural map,B02,"(0.3, 5)"
+1,Neural map,B03,"(3.0, 10)"
+1,Neural map,B04,"(3.0, 5)"
+1,Neural map,B06,"(0.3, 5)"
+1,Neural map,B07,"(3.0, 5)"
+1,Neural map,B08,"(3.0, 5)"
+1,Neural map,B09,"(0.3, 5)"
+1,Neural map,B10,"(0.3, 5)"
+1,Neural map,B11,"(3.0, 5)"
+1,Neural map,B13,"(0.3, 5)"
+1,Neural map,B01,"(0.3, 5)"
+1,Neural map,B05,"(0.3, 5)"
+1,Neural map,B12,"(0.3, 5)"
+1,Neural map,B14,"(0.3, 5)"
+1,Neural map,B15,"(0.3, 5)"
+1,Neural map,B17,"(0.3, 5)"
+1,Band-wise line,B02,5
+1,Band-wise line,B03,5
+1,Band-wise line,B04,5
+1,Band-wise line,B06,5
+1,Band-wise line,B07,5
+1,Band-wise line,B08,5
+1,Band-wise line,B09,5
+1,Band-wise line,B10,5
+1,Band-wise line,B11,5
+1,Band-wise line,B13,5
+1,Band-wise line,B01,5
+1,Band-wise line,B05,5
+1,Band-wise line,B12,5
+1,Band-wise line,B14,5
+1,Band-wise line,B15,5
+1,Band-wise line,B17,5
+1,Moving regression,B02,10
+1,Moving regression,B03,10
+1,Moving regression,B04,10
+1,Moving regression,B06,10
+1,Moving regression,B07,10
+1,Moving regression,B08,10
+1,Moving regression,B09,10
+1,Moving regression,B10,10
+1,Moving regression,B11,10
+1,Moving regression,B13,10
+1,Moving regression,B01,10
+1,Moving regression,B05,10
+1,Moving regression,B12,10
+1,Moving regression,B14,10
+1,Moving regression,B15,10
+1,Moving regression,B17,10
+1,Recursive least squares,B02,0.8
+1,Recursive least squares,B03,0.85
+1,Recursive least squares,B04,0.8
+1,Recursive least squares,B06,0.8
+1,Recursive least squares,B07,0.8
+1,Recursive least squares,B08,0.8
+1,Recursive least squares,B09,0.8
+1,Recursive least squares,B10,0.8
+1,Recursive least squares,B11,0.8
+1,Recursive least squares,B13,0.8
+1,Recursive least squares,B01,0.8
+1,Recursive least squares,B05,0.8
+1,Recursive least squares,B12,0.8
+1,Recursive least squares,B14,0.8
+1,Recursive least squares,B15,0.8
+1,Recursive least squares,B17,0.8
+20,No correction,B02,10
+20,No correction,B03,10
+20,No correction,B04,5
+20,No correction,B06,10
+20,No correction,B07,10
+20,No correction,B08,10
+20,No correction,B09,10
+20,No correction,B10,10
+20,No correction,B11,10
+20,No correction,B13,10
+20,No correction,B01,10
+20,No correction,B05,10
+20,No correction,B12,10
+20,No correction,B14,10
+20,No correction,B15,10
+20,No correction,B17,10
+20,Fixed correction,B02,5
+20,Fixed correction,B03,5
+20,Fixed correction,B04,5
+20,Fixed correction,B06,5
+20,Fixed correction,B07,5
+20,Fixed correction,B08,5
+20,Fixed correction,B09,5
+20,Fixed correction,B10,5
+20,Fixed correction,B11,5
+20,Fixed correction,B13,5
+20,Fixed correction,B01,5
+20,Fixed correction,B05,5
+20,Fixed correction,B12,5
+20,Fixed correction,B14,5
+20,Fixed correction,B15,5
+20,Fixed correction,B17,5
+20,Quadratic law,B02,5
+20,Quadratic law,B03,5
+20,Quadratic law,B04,5
+20,Quadratic law,B06,5
+20,Quadratic law,B07,5
+20,Quadratic law,B08,5
+20,Quadratic law,B09,5
+20,Quadratic law,B10,5
+20,Quadratic law,B11,5
+20,Quadratic law,B13,5
+20,Quadratic law,B01,5
+20,Quadratic law,B05,5
+20,Quadratic law,B12,5
+20,Quadratic law,B14,5
+20,Quadratic law,B15,5
+20,Quadratic law,B17,5
+20,Gaussian process,B02,5
+20,Gaussian process,B03,5
+20,Gaussian process,B04,5
+20,Gaussian process,B06,5
+20,Gaussian process,B07,5
+20,Gaussian process,B08,5
+20,Gaussian process,B09,5
+20,Gaussian process,B10,5
+20,Gaussian process,B11,5
+20,Gaussian process,B13,5
+20,Gaussian process,B01,5
+20,Gaussian process,B05,5
+20,Gaussian process,B12,5
+20,Gaussian process,B14,5
+20,Gaussian process,B15,5
+20,Gaussian process,B17,5
+20,Neural map,B02,"(3.0, 5)"
+20,Neural map,B03,"(3.0, 5)"
+20,Neural map,B04,"(3.0, 5)"
+20,Neural map,B06,"(0.3, 5)"
+20,Neural map,B07,"(3.0, 5)"
+20,Neural map,B08,"(3.0, 5)"
+20,Neural map,B09,"(0.3, 5)"
+20,Neural map,B10,"(0.3, 5)"
+20,Neural map,B11,"(3.0, 5)"
+20,Neural map,B13,"(3.0, 5)"
+20,Neural map,B01,"(3.0, 5)"
+20,Neural map,B05,"(3.0, 5)"
+20,Neural map,B12,"(3.0, 5)"
+20,Neural map,B14,"(3.0, 5)"
+20,Neural map,B15,"(3.0, 5)"
+20,Neural map,B17,"(3.0, 5)"
+20,Band-wise line,B02,5
+20,Band-wise line,B03,5
+20,Band-wise line,B04,5
+20,Band-wise line,B06,5
+20,Band-wise line,B07,5
+20,Band-wise line,B08,5
+20,Band-wise line,B09,5
+20,Band-wise line,B10,5
+20,Band-wise line,B11,5
+20,Band-wise line,B13,5
+20,Band-wise line,B01,5
+20,Band-wise line,B05,5
+20,Band-wise line,B12,5
+20,Band-wise line,B14,5
+20,Band-wise line,B15,5
+20,Band-wise line,B17,5
+20,Moving regression,B02,10
+20,Moving regression,B03,10
+20,Moving regression,B04,10
+20,Moving regression,B06,10
+20,Moving regression,B07,10
+20,Moving regression,B08,10
+20,Moving regression,B09,10
+20,Moving regression,B10,10
+20,Moving regression,B11,10
+20,Moving regression,B13,10
+20,Moving regression,B01,10
+20,Moving regression,B05,10
+20,Moving regression,B12,10
+20,Moving regression,B14,10
+20,Moving regression,B15,10
+20,Moving regression,B17,10
+20,Recursive least squares,B02,0.8
+20,Recursive least squares,B03,0.85
+20,Recursive least squares,B04,0.8
+20,Recursive least squares,B06,0.8
+20,Recursive least squares,B07,0.8
+20,Recursive least squares,B08,0.8
+20,Recursive least squares,B09,0.75
+20,Recursive least squares,B10,0.8
+20,Recursive least squares,B11,0.8
+20,Recursive least squares,B13,0.8
+20,Recursive least squares,B01,0.8
+20,Recursive least squares,B05,0.8
+20,Recursive least squares,B12,0.8
+20,Recursive least squares,B14,0.8
+20,Recursive least squares,B15,0.8
+20,Recursive least squares,B17,0.8
+100,No correction,B02,10
+100,No correction,B03,5
+100,No correction,B04,5
+100,No correction,B06,5
+100,No correction,B07,10
+100,No correction,B08,10
+100,No correction,B09,5
+100,No correction,B10,10
+100,No correction,B11,10
+100,No correction,B13,10
+100,No correction,B01,10
+100,No correction,B05,10
+100,No correction,B12,10
+100,No correction,B14,10
+100,No correction,B15,10
+100,No correction,B17,10
+100,Fixed correction,B02,5
+100,Fixed correction,B03,5
+100,Fixed correction,B04,5
+100,Fixed correction,B06,5
+100,Fixed correction,B07,5
+100,Fixed correction,B08,5
+100,Fixed correction,B09,3
+100,Fixed correction,B10,5
+100,Fixed correction,B11,5
+100,Fixed correction,B13,5
+100,Fixed correction,B01,5
+100,Fixed correction,B05,5
+100,Fixed correction,B12,5
+100,Fixed correction,B14,5
+100,Fixed correction,B15,5
+100,Fixed correction,B17,5
+100,Quadratic law,B02,5
+100,Quadratic law,B03,5
+100,Quadratic law,B04,5
+100,Quadratic law,B06,5
+100,Quadratic law,B07,5
+100,Quadratic law,B08,5
+100,Quadratic law,B09,5
+100,Quadratic law,B10,5
+100,Quadratic law,B11,5
+100,Quadratic law,B13,5
+100,Quadratic law,B01,5
+100,Quadratic law,B05,5
+100,Quadratic law,B12,5
+100,Quadratic law,B14,5
+100,Quadratic law,B15,5
+100,Quadratic law,B17,5
+100,Gaussian process,B02,5
+100,Gaussian process,B03,5
+100,Gaussian process,B04,5
+100,Gaussian process,B06,5
+100,Gaussian process,B07,5
+100,Gaussian process,B08,5
+100,Gaussian process,B09,3
+100,Gaussian process,B10,5
+100,Gaussian process,B11,5
+100,Gaussian process,B13,5
+100,Gaussian process,B01,5
+100,Gaussian process,B05,5
+100,Gaussian process,B12,5
+100,Gaussian process,B14,5
+100,Gaussian process,B15,5
+100,Gaussian process,B17,5
+100,Neural map,B02,"(3.0, 5)"
+100,Neural map,B03,"(3.0, 5)"
+100,Neural map,B04,"(3.0, 5)"
+100,Neural map,B06,"(3.0, 5)"
+100,Neural map,B07,"(3.0, 5)"
+100,Neural map,B08,"(3.0, 5)"
+100,Neural map,B09,"(0.3, 3)"
+100,Neural map,B10,"(3.0, 5)"
+100,Neural map,B11,"(3.0, 5)"
+100,Neural map,B13,"(3.0, 5)"
+100,Neural map,B01,"(3.0, 5)"
+100,Neural map,B05,"(3.0, 5)"
+100,Neural map,B12,"(3.0, 5)"
+100,Neural map,B14,"(3.0, 5)"
+100,Neural map,B15,"(3.0, 5)"
+100,Neural map,B17,"(3.0, 5)"
+100,Band-wise line,B02,3
+100,Band-wise line,B03,3
+100,Band-wise line,B04,3
+100,Band-wise line,B06,3
+100,Band-wise line,B07,3
+100,Band-wise line,B08,3
+100,Band-wise line,B09,3
+100,Band-wise line,B10,3
+100,Band-wise line,B11,3
+100,Band-wise line,B13,3
+100,Band-wise line,B01,3
+100,Band-wise line,B05,3
+100,Band-wise line,B12,3
+100,Band-wise line,B14,3
+100,Band-wise line,B15,3
+100,Band-wise line,B17,3
+100,Moving regression,B02,8
+100,Moving regression,B03,8
+100,Moving regression,B04,8
+100,Moving regression,B06,8
+100,Moving regression,B07,8
+100,Moving regression,B08,8
+100,Moving regression,B09,8
+100,Moving regression,B10,8
+100,Moving regression,B11,8
+100,Moving regression,B13,8
+100,Moving regression,B01,8
+100,Moving regression,B05,8
+100,Moving regression,B12,8
+100,Moving regression,B14,8
+100,Moving regression,B15,8
+100,Moving regression,B17,8
+100,Recursive least squares,B02,0.8
+100,Recursive least squares,B03,0.75
+100,Recursive least squares,B04,0.75
+100,Recursive least squares,B06,0.75
+100,Recursive least squares,B07,0.75
+100,Recursive least squares,B08,0.75
+100,Recursive least squares,B09,0.7
+100,Recursive least squares,B10,0.75
+100,Recursive least squares,B11,0.75
+100,Recursive least squares,B13,0.75
+100,Recursive least squares,B01,0.75
+100,Recursive least squares,B05,0.75
+100,Recursive least squares,B12,0.75
+100,Recursive least squares,B14,0.75
+100,Recursive least squares,B15,0.75
+100,Recursive least squares,B17,0.75

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "ASET: adaptive speed-exponent tracking for rolling bearings"
+message: "Please cite this software and the related article."
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Murali713/ASET-bearing"
+authors:
+  - name: "B Murali Krishna"

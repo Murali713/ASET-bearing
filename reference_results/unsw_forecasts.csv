@@ -1,0 +1,57 @@
+test,direction,method,mae
+Test1,Horizontal,Proposed,0.08173134768550745
+Test1,Horizontal,Constant exponents,0.08311150963035176
+Test1,Horizontal,Frozen exponents,0.14712895108004898
+Test1,Vertical,Proposed,0.12475432845712597
+Test1,Vertical,Constant exponents,0.11986395948918244
+Test1,Vertical,Frozen exponents,0.19677676101689578
+Test2,Horizontal,Proposed,0.09873860531281797
+Test2,Horizontal,Constant exponents,0.09892436375772846
+Test2,Horizontal,Frozen exponents,0.17047564535279994
+Test2,Vertical,Proposed,0.12985316183798265
+Test2,Vertical,Constant exponents,0.13680217596895042
+Test2,Vertical,Frozen exponents,0.20084503732610884
+Test3,Horizontal,Proposed,0.08195921680976931
+Test3,Horizontal,Constant exponents,0.07960796069422427
+Test3,Horizontal,Frozen exponents,0.09808045166763481
+Test3,Vertical,Proposed,0.11749909597764344
+Test3,Vertical,Constant exponents,0.11024299270265261
+Test3,Vertical,Frozen exponents,0.10916370557429904
+Test4,Horizontal,Proposed,0.15132720406343392
+Test4,Horizontal,Constant exponents,0.15212096818919846
+Test4,Horizontal,Frozen exponents,0.21596073964343504
+Test4,Vertical,Proposed,0.1612973905656509
+Test4,Vertical,Constant exponents,0.1482703820836423
+Test4,Vertical,Frozen exponents,0.18385613428773798
+Test1,Horizontal,Fixed correction,0.13247549811703238
+Test1,Horizontal,No correction,0.7598041672875474
+Test1,Horizontal,Moving regression,0.11199822385643292
+Test1,Horizontal,Recursive least squares,0.09087372912013626
+Test1,Vertical,Fixed correction,0.16942444839223672
+Test1,Vertical,No correction,0.6437099608992715
+Test1,Vertical,Moving regression,0.13628030283197323
+Test1,Vertical,Recursive least squares,0.12389667269642539
+Test2,Horizontal,Fixed correction,0.15420480749006749
+Test2,Horizontal,No correction,0.7741558720161978
+Test2,Horizontal,Moving regression,0.1287784525960288
+Test2,Horizontal,Recursive least squares,0.10954964391608442
+Test2,Vertical,Fixed correction,0.166054681290188
+Test2,Vertical,No correction,0.596762052921973
+Test2,Vertical,Moving regression,0.15322767443102425
+Test2,Vertical,Recursive least squares,0.127365467988839
+Test3,Horizontal,Fixed correction,0.11303366061036221
+Test3,Horizontal,No correction,0.7351376542535007
+Test3,Horizontal,Moving regression,0.10012360486267975
+Test3,Horizontal,Recursive least squares,0.08982466491627952
+Test3,Vertical,Fixed correction,0.12511208431298546
+Test3,Vertical,No correction,0.658712007244994
+Test3,Vertical,Moving regression,0.13539885012086192
+Test3,Vertical,Recursive least squares,0.12882038175681745
+Test4,Horizontal,Fixed correction,0.21164404468791517
+Test4,Horizontal,No correction,0.7458901762353989
+Test4,Horizontal,Moving regression,0.21757882347557816
+Test4,Horizontal,Recursive least squares,0.1696786136954336
+Test4,Vertical,Fixed correction,0.19453733804571346
+Test4,Vertical,No correction,0.7114035351472119
+Test4,Vertical,Moving regression,0.18054179217550348
+Test4,Vertical,Recursive least squares,0.1733032480682323
